@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  data-stack:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: local-data-stack
+    # This mounts your current local folder into the /app directory inside the container.
+    # This means when you edit a file on your Mac, it instantly updates in the container!
+    env_file:
+      - .env
+    environment:
+      - DBT_PROFILES_DIR=/app/analytics
+    volumes:
+      - .:/app
+    # We expose port 8888 so we can run Jupyter Lab later to test Plotly visualizations and LangChain
+    ports:
+      - "8888:8888"

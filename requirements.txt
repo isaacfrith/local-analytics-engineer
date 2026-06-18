@@ -1,0 +1,7 @@
+dbt-duckdb
+duckdb
+plotly
+langchain
+langchain-openai
+pandas
+jupyterlab
